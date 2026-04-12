@@ -1,65 +1,67 @@
 import { Link } from 'react-router-dom';
-import { Shield, Target, Users, ChevronRight, Star, Crosshair, Radio } from 'lucide-react';
+import { Shield, Target, Users, ChevronRight, Crosshair, Radio, BookOpen } from 'lucide-react';
 
 const courses = [
-  { icon: Crosshair, title: 'Atirador de Precisão', desc: 'Engajamento de alvos a longa distância, posicionamento e sigilo.', level: 'Avançado' },
-  { icon: Shield, title: 'Operações de Entrada', desc: 'Técnicas de CQB, varredura de ambientes e controle de reféns.', level: 'Intermediário' },
-  { icon: Radio, title: 'Comunicações Táticas', desc: 'Código Q, protocolos de rádio e gestão de comunicação sob pressão.', level: 'Básico' },
-  { icon: Target, title: 'Liderança Operacional', desc: 'Comando em campo, gestão de equipa e tomada de decisão.', level: 'Comando' },
+  { icon: Crosshair, title: 'Atirador de Precisão', desc: 'Engajamento de alvos a longa distância, posicionamento e camuflagem.' },
+  { icon: Shield, title: 'Operações de Entrada', desc: 'Técnicas de CQB, varredura de ambientes e controle de reféns.' },
+  { icon: Radio, title: 'Comunicações Táticas', desc: 'Código Q, protocolos de rádio e gestão de comunicação sob pressão.' },
+  { icon: BookOpen, title: 'Doutrina e Liderança', desc: 'Comando em campo, gestão de equipa e tomada de decisão crítica.' },
 ];
-
-const levelColor = { 'Básico': 'text-green-400', 'Intermediário': 'text-yellow-400', 'Avançado': 'text-orange-400', 'Comando': 'text-red-400' };
 
 export default function Home() {
   return (
-    <div className="min-h-full bg-background">
-      {/* Hero */}
-      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+    <div className="min-h-full bg-background font-inter">
+
+      {/* HERO — fullscreen photo com texto sobreposto, estilo do site referência */}
+      <section className="relative min-h-screen flex items-center">
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('https://images.unsplash.com/photo-1521791055366-0d553872952f?w=1920&q=80')" }}
+          style={{ backgroundImage: "url('https://images.unsplash.com/photo-1580130775562-0ef92da028de?w=1920&q=85')" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background" />
+        {/* Overlay escuro à esquerda para o texto */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
 
-        {/* Grid overlay */}
-        <div className="absolute inset-0 opacity-5"
-          style={{ backgroundImage: 'linear-gradient(rgba(212,175,55,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,0.3) 1px, transparent 1px)', backgroundSize: '60px 60px' }}
-        />
+        {/* Linha tática no topo */}
+        <div className="absolute top-0 left-0 right-0 h-1 bg-primary" />
 
-        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-2 border border-primary/40 rounded-full text-primary text-xs font-rajdhani tracking-widest uppercase mb-8 bg-primary/5">
-            <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            Batalhão Virtual • FiveM • PMESP
+        <div className="relative z-10 px-8 py-20 max-w-2xl">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="h-px w-8 bg-primary" />
+            <span className="text-primary font-oswald text-xs tracking-[0.3em] uppercase">Batalhão Virtual • FiveM</span>
           </div>
 
-          <div className="flex items-center justify-center mb-6">
-            <div className="w-20 h-20 bg-primary/10 border-2 border-primary rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(212,175,55,0.3)]">
-              <Shield size={40} className="text-primary" />
-            </div>
-          </div>
-
-          <h1 className="font-rajdhani font-bold text-5xl md:text-7xl text-foreground tracking-widest uppercase mb-4 leading-none">
-            COE
+          <h1 className="font-oswald font-bold text-5xl md:text-7xl text-white tracking-wider uppercase leading-none mb-4">
+            Bem-vindo ao<br />
+            <span className="text-primary">COE</span>
           </h1>
-          <h2 className="font-rajdhani font-semibold text-xl md:text-2xl text-primary tracking-[0.3em] uppercase mb-6">
+          <h2 className="font-oswald text-xl md:text-2xl text-white/80 tracking-widest uppercase mb-2">
             Comando de Operações Especiais
           </h2>
-          <p className="font-inter text-muted-foreground text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
-            Unidade de elite da Polícia Militar do Estado de São Paulo no universo virtual do FiveM. 
-            Formamos operadores de excelência para missões de alta complexidade.
+          <h3 className="font-oswald text-base text-primary tracking-[0.15em] uppercase mb-6">
+            PMESP — Polícia Militar de São Paulo
+          </h3>
+
+          <div className="h-0.5 w-16 bg-primary mb-6" />
+
+          <p className="font-inter text-white/70 text-base md:text-lg mb-4 leading-relaxed max-w-xl">
+            Este portal é a sua central de aprendizado e operações. Aqui você encontrará informações importantes sobre doutrina, tática e procedimentos do COE.
+          </p>
+          <p className="font-inter text-white/50 text-sm mb-10 leading-relaxed max-w-lg">
+            Venha aprender tudo sobre o Comando de Operações Especiais e torne-se um operador de elite em nosso servidor FiveM.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-4">
             <Link
               to="/recruitment"
-              className="inline-flex items-center gap-2 px-8 py-3.5 bg-primary text-primary-foreground font-rajdhani font-bold text-sm tracking-widest uppercase rounded hover:bg-primary/90 transition-all shadow-[0_0_20px_rgba(212,175,55,0.4)] hover:shadow-[0_0_30px_rgba(212,175,55,0.6)]"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-primary text-primary-foreground font-oswald font-semibold text-sm tracking-widest uppercase hover:bg-primary/90 transition-all"
             >
               <Target size={16} />
               Alistar-se
             </Link>
             <Link
               to="/officers"
-              className="inline-flex items-center gap-2 px-8 py-3.5 border border-border text-foreground font-rajdhani font-semibold text-sm tracking-widest uppercase rounded hover:border-primary hover:text-primary transition-all"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 border border-white/30 text-white font-oswald font-semibold text-sm tracking-widest uppercase hover:border-primary hover:text-primary transition-all"
             >
               <Users size={16} />
               Quadro de Oficiais
@@ -69,93 +71,145 @@ export default function Home() {
         </div>
       </section>
 
-      {/* History */}
-      <section className="px-6 py-20 max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <p className="text-primary font-rajdhani text-sm tracking-widest uppercase mb-3">Nossa História</p>
-            <h3 className="font-rajdhani font-bold text-3xl md:text-4xl text-foreground tracking-wide mb-6 leading-tight">
-              Forjados para a<br />
-              <span className="text-primary">Excelência Operacional</span>
-            </h3>
-            <div className="space-y-4 text-muted-foreground font-inter text-sm leading-relaxed">
-              <p>
-                O Comando de Operações Especiais da PMESP foi fundado com um único propósito: 
-                criar a unidade de elite mais treinada e disciplinada do universo FiveM.
+      {/* SECTION: Sobre o COE */}
+      <section className="relative py-20 px-8 bg-card border-t-2 border-primary">
+        <div className="max-w-5xl mx-auto">
+          <div className="flex items-center gap-4 mb-10">
+            <div className="h-px flex-1 bg-border" />
+            <div className="flex items-center gap-3">
+              <Shield size={20} className="text-primary" />
+              <span className="font-oswald font-bold text-xl text-foreground tracking-widest uppercase">Sobre o COE-PMESP</span>
+            </div>
+            <div className="h-px flex-1 bg-border" />
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <div className="w-full h-72 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80"
+                  alt="Operadores COE"
+                  className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                />
+              </div>
+            </div>
+            <div>
+              <div className="mb-4 flex items-center gap-2">
+                <div className="h-px w-6 bg-primary" />
+                <span className="text-primary font-oswald text-xs tracking-[0.25em] uppercase">Missão e Propósito</span>
+              </div>
+              <p className="font-oswald text-2xl text-foreground leading-tight mb-4">
+                "Seja bem-vindo ao COE-PMESP, o portal de aprendizado sobre Operações Especiais para servidores GTA RP FiveM."
               </p>
-              <p>
-                Baseados nos protocolos reais do COE, nossos operadores passam por rigoroso 
-                processo de seleção e treinamento contínuo, dominando técnicas de CQB, 
-                operações noturnas e gestão de crises.
+              <p className="font-inter text-muted-foreground text-sm leading-relaxed mb-4">
+                Aqui você encontrará informações e conteúdos exclusivos para se aprofundar no universo das operações especiais. Venha conhecer e tornar-se um especialista em nossas forças táticas!
               </p>
-              <p>
-                Cada missão é planeada com precisão militar, cada operador é um profissional 
-                comprometido com o realismo e a excelência tática.
-              </p>
+              <ul className="space-y-2 mb-6">
+                {['Doutrina e Procedimentos Operacionais', 'Táticas de Combate em Ambiente Urbano', 'Gestão de Crises e Reféns'].map(item => (
+                  <li key={item} className="flex items-center gap-2 text-sm text-muted-foreground font-inter">
+                    <div className="w-1.5 h-1.5 bg-primary flex-shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <Link to="/library" className="inline-flex items-center gap-2 text-sm text-primary font-oswald font-semibold tracking-widest uppercase hover:text-primary/80 transition-colors">
+                Ver Todos os Materiais <ChevronRight size={14} />
+              </Link>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            {[
-              { label: 'Operadores Ativos', value: '24+' },
-              { label: 'Missões Concluídas', value: '180+' },
-              { label: 'Taxa de Sucesso', value: '94%' },
-              { label: 'Anos de Operação', value: '3' },
-            ].map((stat) => (
-              <div key={stat.label} className="bg-card border border-border rounded-lg p-6 text-center hover:border-primary/40 transition-colors">
-                <div className="font-rajdhani font-bold text-4xl text-primary mb-1">{stat.value}</div>
-                <div className="text-xs text-muted-foreground font-inter uppercase tracking-wider">{stat.label}</div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* Courses */}
-      <section className="px-6 py-20 bg-card border-y border-border">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <p className="text-primary font-rajdhani text-sm tracking-widest uppercase mb-3">Academia Militar</p>
-            <h3 className="font-rajdhani font-bold text-3xl md:text-4xl text-foreground tracking-wide">
-              Cursos de Especialização
-            </h3>
+      {/* SECTION: Stats — faixa escura */}
+      <section className="bg-primary py-10 px-8">
+        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          {[
+            { value: '24+', label: 'Operadores Ativos' },
+            { value: '180+', label: 'Missões Concluídas' },
+            { value: '94%', label: 'Taxa de Sucesso' },
+            { value: '3', label: 'Anos de Operação' },
+          ].map(stat => (
+            <div key={stat.label}>
+              <div className="font-oswald font-bold text-4xl text-primary-foreground">{stat.value}</div>
+              <div className="text-xs text-primary-foreground/70 font-oswald uppercase tracking-widest mt-1">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* SECTION: Cursos */}
+      <section className="py-20 px-8 bg-background">
+        <div className="max-w-5xl mx-auto">
+          <div className="flex items-center gap-4 mb-10">
+            <div className="h-px flex-1 bg-border" />
+            <div className="flex items-center gap-3">
+              <GraduationCapIcon size={20} className="text-primary" />
+              <span className="font-oswald font-bold text-xl text-foreground tracking-widest uppercase">Cursos de Especialização</span>
+            </div>
+            <div className="h-px flex-1 bg-border" />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {courses.map((c) => (
-              <div key={c.title} className="bg-background border border-border rounded-lg p-6 hover:border-primary/40 transition-all group hover:shadow-[0_0_20px_rgba(212,175,55,0.1)]">
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                  <c.icon size={24} className="text-primary" />
+              <div key={c.title} className="flex gap-4 p-5 bg-card border border-border hover:border-primary/50 transition-all group">
+                <div className="w-12 h-12 bg-primary/15 border border-primary/30 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/25 transition-colors">
+                  <c.icon size={22} className="text-primary" />
                 </div>
-                <div className={`text-xs font-rajdhani font-semibold tracking-widest uppercase mb-2 ${levelColor[c.level]}`}>{c.level}</div>
-                <h4 className="font-rajdhani font-bold text-base text-foreground mb-2 tracking-wide">{c.title}</h4>
-                <p className="text-xs text-muted-foreground font-inter leading-relaxed">{c.desc}</p>
+                <div>
+                  <h4 className="font-oswald font-semibold text-base text-foreground tracking-wide uppercase mb-1">{c.title}</h4>
+                  <p className="text-xs text-muted-foreground font-inter leading-relaxed">{c.desc}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="px-6 py-20">
-        <div className="max-w-2xl mx-auto text-center">
-          <div className="w-16 h-16 bg-primary/10 border border-primary/40 rounded-full flex items-center justify-center mx-auto mb-6">
-            <Star size={28} className="text-primary" />
+      {/* SECTION: Segunda imagem grande — igual ao site referência */}
+      <section className="relative h-80 overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1612892483236-52d32a0e0ac1?w=1920&q=80"
+          alt="Operação"
+          className="w-full h-full object-cover grayscale"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/70 to-transparent flex items-center px-8">
+          <div className="max-w-lg">
+            <p className="font-oswald font-bold text-2xl md:text-3xl text-foreground leading-tight mb-4">
+              "No COE-PMESP, acreditamos que <span className="text-primary">excelência</span> é o padrão mínimo aceitável."
+            </p>
+            <p className="text-muted-foreground font-inter text-sm mb-6 leading-relaxed">
+              Nosso objetivo é proporcionar um treinamento completo e realista para os operadores do servidor FiveM.
+            </p>
+            <Link
+              to="/recruitment"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-oswald font-semibold text-sm tracking-widest uppercase hover:bg-primary/90 transition-all"
+            >
+              Recrutamento <ChevronRight size={14} />
+            </Link>
           </div>
-          <h3 className="font-rajdhani font-bold text-3xl text-foreground tracking-wide mb-4">
-            Pronto para Servir?
-          </h3>
-          <p className="text-muted-foreground font-inter text-sm mb-8">
-            O COE seleciona apenas os melhores. Se tens o perfil, a dedicação e a vontade de fazer parte da elite, submete a tua candidatura.
-          </p>
-          <Link
-            to="/recruitment"
-            className="inline-flex items-center gap-2 px-10 py-4 bg-primary text-primary-foreground font-rajdhani font-bold text-sm tracking-widest uppercase rounded hover:bg-primary/90 transition-all shadow-[0_0_20px_rgba(212,175,55,0.3)]"
-          >
-            Iniciar Processo de Seleção
-            <ChevronRight size={16} />
-          </Link>
-          <p className="mt-6 text-xs text-muted-foreground font-inter italic">"Pelo nome, pela glória!"</p>
         </div>
       </section>
+
+      {/* Footer */}
+      <footer className="bg-card border-t border-border py-8 px-8 text-center">
+        <Shield size={28} className="text-primary mx-auto mb-3" />
+        <p className="font-oswald font-bold text-lg text-foreground tracking-widest uppercase mb-1">COE-PMESP</p>
+        <p className="text-xs text-muted-foreground font-inter italic">"Pelo nome, pela glória!"</p>
+        <div className="flex justify-center gap-6 mt-4">
+          <Link to="/officers" className="text-xs text-muted-foreground hover:text-primary font-oswald uppercase tracking-wider transition-colors">Oficiais</Link>
+          <Link to="/recruitment" className="text-xs text-muted-foreground hover:text-primary font-oswald uppercase tracking-wider transition-colors">Recrutamento</Link>
+          <Link to="/library" className="text-xs text-muted-foreground hover:text-primary font-oswald uppercase tracking-wider transition-colors">Biblioteca</Link>
+        </div>
+      </footer>
     </div>
+  );
+}
+
+// Helper local icon
+function GraduationCapIcon({ size, className }) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" />
+    </svg>
   );
 }

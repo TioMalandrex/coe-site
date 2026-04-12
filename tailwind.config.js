@@ -5,6 +5,7 @@ module.exports = {
   theme: {
   	extend: {
   		fontFamily: {
+  			oswald: ['var(--font-oswald)'],
   			rajdhani: ['var(--font-rajdhani)'],
   			inter: ['var(--font-inter)']
   		},
