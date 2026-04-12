@@ -35,12 +35,9 @@ export default function Home() {
             Bem-vindo ao<br />
             <span className="text-primary">COE</span>
           </h1>
-          <h2 className="font-oswald text-xl md:text-2xl text-white/80 tracking-widest uppercase mb-2">
+          <h2 className="font-oswald text-xl md:text-2xl text-white/80 tracking-widest uppercase mb-6">
             Comandos e Operações Especiais
           </h2>
-          <h3 className="font-oswald text-base text-primary tracking-[0.15em] uppercase mb-6">
-            Comandos e Operações Especiais
-          </h3>
 
           <div className="h-0.5 w-16 bg-primary mb-6" />
 

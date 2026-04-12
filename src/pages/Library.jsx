@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
+import { useAppAuth } from '@/lib/AppAuthContext';
 import { BookOpen, FileText, ExternalLink, Lock, Search } from 'lucide-react';
 
 const categories = ['Todos', 'Manual de Doutrina', 'Código Q', 'Progressão em Favela', 'Resgate de Reféns', 'POP', 'Outro'];
@@ -14,6 +16,13 @@ const catColor = {
 };
 
 export default function Library() {
+  const { currentUser, loading: authLoading } = useAppAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!authLoading && !currentUser) navigate('/acesso');
+  }, [authLoading, currentUser]);
+
   const [docs, setDocs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState('Todos');

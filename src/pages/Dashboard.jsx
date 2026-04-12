@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { useAppAuth } from '@/lib/AppAuthContext';
 import { Shield, Bell, Calendar, AlertTriangle, Clock } from 'lucide-react';
@@ -21,10 +22,15 @@ const eventTypeColor = {
 };
 
 export default function Dashboard() {
-  const { currentUser } = useAppAuth();
+  const { currentUser, loading: authLoading } = useAppAuth();
+  const navigate = useNavigate();
   const [alerts, setAlerts] = useState([]);
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!authLoading && !currentUser) navigate('/acesso');
+  }, [authLoading, currentUser]);
 
   useEffect(() => {
     Promise.all([
@@ -42,7 +48,6 @@ export default function Dashboard() {
   return (
     <div className="min-h-full bg-background px-6 py-10">
       <div className="max-w-5xl mx-auto">
-        {/* Header */}
         <div className="mb-10 flex items-start justify-between">
           <div>
             <p className="text-primary font-rajdhani text-sm tracking-widest uppercase capitalize">{today}</p>
@@ -62,7 +67,6 @@ export default function Dashboard() {
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Alerts */}
             <div className="lg:col-span-2 space-y-4">
               <div className="flex items-center gap-3 mb-4">
                 <Bell size={18} className="text-primary" />
@@ -95,7 +99,6 @@ export default function Dashboard() {
               )}
             </div>
 
-            {/* Calendar */}
             <div>
               <div className="flex items-center gap-3 mb-4">
                 <Calendar size={18} className="text-primary" />

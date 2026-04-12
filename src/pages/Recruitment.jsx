@@ -48,7 +48,7 @@ export default function Recruitment() {
           <div className="w-16 h-16 bg-primary/10 border border-primary/40 rounded-full flex items-center justify-center mx-auto mb-6">
             <Target size={32} className="text-primary" />
           </div>
-          <p className="text-primary font-rajdhani text-sm tracking-widest uppercase mb-3">COE-PMESP</p>
+          <p className="text-primary font-rajdhani text-sm tracking-widest uppercase mb-3">COE — Força de Elite</p>
           <h1 className="font-rajdhani font-bold text-4xl text-foreground tracking-wide mb-3">Processo de Seleção</h1>
           <p className="text-muted-foreground font-inter text-sm">
             Preenche o formulário com rigor e honestidade. O Comando analisa cada candidatura individualmente.

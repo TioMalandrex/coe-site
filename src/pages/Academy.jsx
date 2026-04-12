@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
+import { useNavigate } from 'react-router-dom';
 import { useAppAuth } from '@/lib/AppAuthContext';
 import { GraduationCap, Clock, CheckCircle, XCircle, ChevronRight, BookOpen } from 'lucide-react';
 import ExamView from '../components/ExamView';
@@ -14,8 +15,13 @@ const categoryColor = {
 };
 
 export default function Academy() {
-  const { currentUser } = useAppAuth();
+  const { currentUser, loading: authLoading } = useAppAuth();
+  const navigate = useNavigate();
   const userKey = currentUser?.username || currentUser?.id || '';
+
+  useEffect(() => {
+    if (!authLoading && !currentUser) navigate('/acesso');
+  }, [authLoading, currentUser]);
   const [exams, setExams] = useState([]);
   const [submissions, setSubmissions] = useState([]);
   const [loading, setLoading] = useState(true);

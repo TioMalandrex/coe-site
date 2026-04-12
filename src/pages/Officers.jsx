@@ -40,7 +40,7 @@ export default function Officers() {
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-12 text-center">
-          <p className="text-primary font-rajdhani text-sm tracking-widest uppercase mb-3">COE-PMESP</p>
+          <p className="text-primary font-rajdhani text-sm tracking-widest uppercase mb-3">COE — Força de Elite</p>
           <h1 className="font-rajdhani font-bold text-4xl md:text-5xl text-foreground tracking-wide mb-4">
             Quadro de Oficiais
           </h1>

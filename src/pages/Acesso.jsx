@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAppAuth } from '@/lib/AppAuthContext';
 import { Shield, Eye, EyeOff, Lock, User } from 'lucide-react';
@@ -9,8 +9,12 @@ export default function Acesso() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const { login } = useAppAuth();
+  const { login, currentUser, loading: authLoading } = useAppAuth();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!authLoading && currentUser) navigate('/dashboard');
+  }, [authLoading, currentUser]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();

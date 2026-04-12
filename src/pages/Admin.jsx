@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Settings, Users, FileText, GraduationCap, Bell, Calendar, UserCog } from 'lucide-react';
+import { useAppAuth } from '@/lib/AppAuthContext';
 import AdminUsers from '../components/admin/AdminUsers';
 import AdminOfficials from '../components/admin/AdminOfficials';
 import AdminExams from '../components/admin/AdminExams';
@@ -19,6 +21,13 @@ const tabs = [
 ];
 
 export default function Admin() {
+  const { currentUser, loading: authLoading } = useAppAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!authLoading && (!currentUser || currentUser.role !== 'admin')) navigate('/');
+  }, [authLoading, currentUser]);
+
   const [activeTab, setActiveTab] = useState('officials');
   const ActiveComponent = tabs.find(t => t.key === activeTab)?.component;
 
