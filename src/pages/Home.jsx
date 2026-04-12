@@ -28,7 +28,7 @@ export default function Home() {
         <div className="relative z-10 px-8 py-20 max-w-2xl">
           <div className="flex items-center gap-3 mb-6">
             <div className="h-px w-8 bg-primary" />
-            <span className="text-primary font-oswald text-xs tracking-[0.3em] uppercase">Batalhão Virtual • FiveM</span>
+            <span className="text-primary font-oswald text-xs tracking-[0.3em] uppercase">Força de Elite • São Paulo</span>
           </div>
 
           <h1 className="font-oswald font-bold text-5xl md:text-7xl text-white tracking-wider uppercase leading-none mb-4">
@@ -36,10 +36,10 @@ export default function Home() {
             <span className="text-primary">COE</span>
           </h1>
           <h2 className="font-oswald text-xl md:text-2xl text-white/80 tracking-widest uppercase mb-2">
-            Comando de Operações Especiais
+            Comandos e Operações Especiais
           </h2>
           <h3 className="font-oswald text-base text-primary tracking-[0.15em] uppercase mb-6">
-            PMESP — Polícia Militar de São Paulo
+            A Força de Elite da Polícia Militar Paulista
           </h3>
 
           <div className="h-0.5 w-16 bg-primary mb-6" />
@@ -78,7 +78,7 @@ export default function Home() {
             <div className="h-px flex-1 bg-border" />
             <div className="flex items-center gap-3">
               <Shield size={20} className="text-primary" />
-              <span className="font-oswald font-bold text-xl text-foreground tracking-widest uppercase">Sobre o COE-PMESP</span>
+              <span className="font-oswald font-bold text-xl text-foreground tracking-widest uppercase">Sobre o COE</span>
             </div>
             <div className="h-px flex-1 bg-border" />
           </div>
@@ -99,10 +99,10 @@ export default function Home() {
                 <span className="text-primary font-oswald text-xs tracking-[0.25em] uppercase">Missão e Propósito</span>
               </div>
               <p className="font-oswald text-2xl text-foreground leading-tight mb-4">
-                "Seja bem-vindo ao COE-PMESP, o portal de aprendizado sobre Operações Especiais para servidores GTA RP FiveM."
+                "Os Comandos e Operações Especiais existem para atuar onde outros não chegam — com precisão, disciplina e preparo absoluto."
               </p>
               <p className="font-inter text-muted-foreground text-sm leading-relaxed mb-4">
-                Aqui você encontrará informações e conteúdos exclusivos para se aprofundar no universo das operações especiais. Venha conhecer e tornar-se um especialista em nossas forças táticas!
+                Criado em 1970, o COE é a unidade de operações especiais da Polícia Militar do Estado de São Paulo. Seleto, sigiloso e altamente treinado — atua nas missões de maior complexidade e risco do estado.
               </p>
               <ul className="space-y-2 mb-6">
                 {['Doutrina e Procedimentos Operacionais', 'Táticas de Combate em Ambiente Urbano', 'Gestão de Crises e Reféns'].map(item => (
@@ -193,7 +193,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="bg-card border-t border-border py-8 px-8 text-center">
         <Shield size={28} className="text-primary mx-auto mb-3" />
-        <p className="font-oswald font-bold text-lg text-foreground tracking-widest uppercase mb-1">COE-PMESP</p>
+        <p className="font-oswald font-bold text-lg text-foreground tracking-widest uppercase mb-1">COE</p>
         <p className="text-xs text-muted-foreground font-inter italic">"Pelo nome, pela glória!"</p>
         <div className="flex justify-center gap-6 mt-4">
           <Link to="/officers" className="text-xs text-muted-foreground hover:text-primary font-oswald uppercase tracking-wider transition-colors">Oficiais</Link>
