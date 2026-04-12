@@ -105,6 +105,14 @@ export default function Layout() {
                 <p className="text-xs text-muted-foreground truncate font-inter">{currentUser?.email}</p>
               </div>
             </div>
+            <Link
+              to="/dashboard"
+              onClick={() => setSidebarOpen(false)}
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground text-xs font-oswald font-semibold tracking-widest uppercase hover:bg-primary/90 transition-all"
+            >
+              <Shield size={13} />
+              Painel do Oficial
+            </Link>
             <button
               onClick={handleLogout}
               className="w-full flex items-center gap-2 px-5 py-2 text-xs text-muted-foreground hover:text-destructive transition-colors font-oswald uppercase tracking-widest"
