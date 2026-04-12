@@ -1,0 +1,33 @@
+{
+  "name": "AppUser",
+  "type": "object",
+  "properties": {
+    "username": {
+      "type": "string",
+      "title": "Usu\u00e1rio"
+    },
+    "password": {
+      "type": "string",
+      "title": "Senha"
+    },
+    "display_name": {
+      "type": "string",
+      "title": "Nome de Exibi\u00e7\u00e3o"
+    },
+    "role": {
+      "type": "string",
+      "title": "N\u00edvel de Acesso",
+      "enum": [
+        "admin",
+        "user"
+      ],
+      "default": "user"
+    }
+  },
+  "required": [
+    "username",
+    "password",
+    "display_name",
+    "role"
+  ]
+}

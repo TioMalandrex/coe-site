@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
-import { useAuth } from '@/lib/AuthContext';
+import { useAppAuth } from '@/lib/AppAuthContext';
 import { base44 } from '@/api/base44Client';
 import {
   Shield, Home, Users, FileText, BookOpen,
@@ -28,12 +28,13 @@ const adminNav = [
 export default function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
-  const { currentUser } = useAuth();
+  const { currentUser, logout } = useAppAuth();
 
   const isLoggedIn = !!currentUser;
   const isAdmin = currentUser?.role === 'admin';
+  const displayName = currentUser?.display_name || currentUser?.username || 'O';
 
-  const handleLogout = () => base44.auth.logout('/');
+  const handleLogout = () => { logout(); };
 
   const NavLink = ({ item }) => (
     <Link
@@ -97,12 +98,12 @@ export default function Layout() {
             <div className="flex items-center gap-2 px-2 py-2">
               <div className="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center">
                 <span className="text-primary text-xs font-bold font-oswald">
-                  {currentUser?.full_name?.charAt(0) || 'O'}
+                  {displayName.charAt(0).toUpperCase()}
                 </span>
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-semibold text-foreground truncate font-oswald">{currentUser?.full_name}</p>
-                <p className="text-xs text-muted-foreground truncate font-inter">{currentUser?.email}</p>
+                <p className="text-xs font-semibold text-foreground truncate font-oswald">{displayName}</p>
+                <p className="text-xs text-muted-foreground truncate font-inter">{currentUser?.username}</p>
               </div>
             </div>
             <Link
@@ -122,13 +123,13 @@ export default function Layout() {
             </button>
           </div>
         ) : (
-          <button
-            onClick={() => base44.auth.redirectToLogin()}
+          <Link
+            to="/acesso"
             className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground text-xs font-oswald font-semibold tracking-widest uppercase hover:bg-primary/90 transition-all"
           >
             <Radio size={13} />
             Acesso Restrito
-          </button>
+          </Link>
         )}
         <p className="text-center text-xs text-muted-foreground mt-3 font-inter italic opacity-70">
           "Pelo nome, pela glória!"
