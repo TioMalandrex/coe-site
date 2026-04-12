@@ -16,7 +16,7 @@ export default function Home() {
       <section className="relative min-h-screen flex items-center">
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('https://images.unsplash.com/photo-1580130775562-0ef92da028de?w=1920&q=85')" }}
+          style={{ backgroundImage: "url('https://media.base44.com/images/public/69dbd188e17493e050fa8fcb/edec6b02d_generated_image.png')" }}
         />
         {/* Overlay escuro à esquerda para o texto */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/20" />
@@ -87,7 +87,7 @@ export default function Home() {
             <div>
               <div className="w-full h-72 overflow-hidden">
                 <img
-                  src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80"
+                  src="https://media.base44.com/images/public/69dbd188e17493e050fa8fcb/ad8ff7c7b_generated_image.png"
                   alt="Operadores COE"
                   className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
                 />
@@ -168,7 +168,7 @@ export default function Home() {
       {/* SECTION: Segunda imagem grande — igual ao site referência */}
       <section className="relative h-80 overflow-hidden">
         <img
-          src="https://images.unsplash.com/photo-1612892483236-52d32a0e0ac1?w=1920&q=80"
+          src="https://media.base44.com/images/public/69dbd188e17493e050fa8fcb/f3ddcdbfe_generated_image.png"
           alt="Operação"
           className="w-full h-full object-cover grayscale"
         />
