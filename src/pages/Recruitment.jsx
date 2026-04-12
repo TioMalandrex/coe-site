@@ -14,14 +14,38 @@ export default function Recruitment() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    await base44.entities.RecruitmentApplication.create({
-      ...form,
-      age: parseInt(form.age),
-      status: 'Pendente'
-    });
-    setStatus('success');
-    setLoading(false);
+    try {
+      await base44.entities.RecruitmentApplication.create({
+        ...form,
+        age: parseInt(form.age),
+        status: 'Pendente'
+      });
+      setStatus('success');
+    } catch {
+      setStatus('error');
+    } finally {
+      setLoading(false);
+    }
   };
+
+  if (status === 'error') {
+    return (
+      <div className="min-h-full bg-background flex items-center justify-center px-6 py-20">
+        <div className="text-center max-w-md">
+          <div className="w-20 h-20 bg-destructive/10 border border-destructive/30 rounded-full flex items-center justify-center mx-auto mb-6">
+            <AlertCircle size={40} className="text-destructive" />
+          </div>
+          <h2 className="font-rajdhani font-bold text-3xl text-foreground tracking-wide mb-4">Erro ao Enviar</h2>
+          <p className="text-muted-foreground font-inter text-sm leading-relaxed mb-8">
+            Ocorreu um erro ao enviar a sua candidatura. Por favor tenta novamente.
+          </p>
+          <button onClick={() => setStatus(null)} className="px-6 py-3 bg-primary text-primary-foreground font-rajdhani font-bold text-sm tracking-widest uppercase rounded hover:bg-primary/90 transition-all">
+            Tentar Novamente
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   if (status === 'success') {
     return (

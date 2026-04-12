@@ -34,7 +34,9 @@ export default function Layout() {
   const isAdmin = currentUser?.role === 'admin';
   const displayName = currentUser?.display_name || currentUser?.username || 'O';
 
-  const handleLogout = () => { logout(); };
+  const handleLogout = () => {
+    if (confirm('Tens a certeza que queres sair?')) logout();
+  };
 
   const NavLink = ({ item }) => (
     <Link
@@ -155,7 +157,7 @@ export default function Layout() {
         'fixed left-0 top-0 h-full w-64 bg-sidebar border-r border-sidebar-border z-30 transition-transform duration-300 lg:hidden flex flex-col',
         sidebarOpen ? 'translate-x-0' : '-translate-x-full'
       )}>
-        <button onClick={() => setSidebarOpen(false)} className="absolute top-4 right-4 text-muted-foreground hover:text-foreground">
+        <button onClick={() => setSidebarOpen(false)} aria-label="Fechar menu" className="absolute top-4 right-4 text-muted-foreground hover:text-foreground">
           <X size={20} />
         </button>
         <SidebarContent />
@@ -165,7 +167,7 @@ export default function Layout() {
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Topbar mobile */}
         <header className="h-12 border-b border-border flex items-center justify-between px-4 bg-card flex-shrink-0 lg:hidden">
-          <button onClick={() => setSidebarOpen(true)} className="text-muted-foreground hover:text-foreground">
+          <button onClick={() => setSidebarOpen(true)} aria-label="Abrir menu" className="text-muted-foreground hover:text-foreground">
             <Menu size={20} />
           </button>
           <div className="flex items-center gap-2">

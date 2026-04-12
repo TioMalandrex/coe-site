@@ -36,7 +36,7 @@ export default function Academy() {
       setExams(e);
       setSubmissions(s);
       setLoading(false);
-    });
+    }).catch(() => setLoading(false));
   }, [currentUser]);
 
   const getSubmission = (examId) => submissions.find(s => s.exam_id === examId);
@@ -45,7 +45,13 @@ export default function Academy() {
   const resultColor = { 'Apto': 'text-green-400', 'Inapto': 'text-red-400', 'Pendente Correção': 'text-yellow-400' };
 
   if (activeExam) {
-    return <ExamView exam={activeExam} onBack={() => { setActiveExam(null); setLoading(true); base44.entities.ExamSubmission.filter({ official_email: userKey }, '-created_date', 50).then(s => { setSubmissions(s); setLoading(false); }); }} userEmail={currentUser?.email} />;
+    return <ExamView exam={activeExam} onBack={() => {
+      setActiveExam(null);
+      setLoading(true);
+      base44.entities.ExamSubmission.filter({ official_email: userKey }, '-created_date', 50)
+        .then(s => { setSubmissions(s); setLoading(false); })
+        .catch(() => setLoading(false));
+    }} userEmail={currentUser?.username} />;
   }
 
   return (

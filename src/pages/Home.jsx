@@ -85,7 +85,8 @@ export default function Home() {
               <div className="w-full h-72 overflow-hidden">
                 <img
                   src="https://media.base44.com/images/public/69dbd188e17493e050fa8fcb/ad8ff7c7b_generated_image.png"
-                  alt="Operadores COE"
+                  alt="Operadores COE em formação"
+                  loading="lazy"
                   className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
                 />
               </div>
@@ -166,7 +167,8 @@ export default function Home() {
       <section className="relative h-80 overflow-hidden">
         <img
           src="https://media.base44.com/images/public/69dbd188e17493e050fa8fcb/f3ddcdbfe_generated_image.png"
-          alt="Operação"
+          alt="Operadores COE em missão"
+          loading="lazy"
           className="w-full h-full object-cover grayscale"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/70 to-transparent flex items-center px-8">

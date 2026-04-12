@@ -93,6 +93,7 @@ export default function Acesso() {
                 />
                 <button
                   type="button"
+                  aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
                 >
@@ -102,7 +103,7 @@ export default function Acesso() {
             </div>
 
             {error && (
-              <div className="bg-destructive/10 border border-destructive/30 px-4 py-2.5 text-xs text-destructive font-inter">
+              <div role="alert" className="bg-destructive/10 border border-destructive/30 px-4 py-2.5 text-xs text-destructive font-inter">
                 {error}
               </div>
             )}
