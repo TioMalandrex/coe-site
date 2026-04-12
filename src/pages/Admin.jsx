@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Settings, Users, FileText, GraduationCap, Bell, Calendar } from 'lucide-react';
+import { Settings, Users, FileText, GraduationCap, Bell, Calendar, UserCog } from 'lucide-react';
+import AdminUsers from '../components/admin/AdminUsers';
 import AdminOfficials from '../components/admin/AdminOfficials';
 import AdminExams from '../components/admin/AdminExams';
 import AdminDocuments from '../components/admin/AdminDocuments';
@@ -9,6 +10,7 @@ import AdminCalendar from '../components/admin/AdminCalendar';
 
 const tabs = [
   { key: 'officials', label: 'Pessoal', icon: Users, component: AdminOfficials },
+  { key: 'users', label: 'Utilizadores', icon: UserCog, component: AdminUsers },
   { key: 'recruitment', label: 'Recrutamento', icon: FileText, component: AdminRecruitment },
   { key: 'exams', label: 'Exames', icon: GraduationCap, component: AdminExams },
   { key: 'documents', label: 'Biblioteca', icon: FileText, component: AdminDocuments },

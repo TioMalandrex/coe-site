@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
-import { useAuth } from '@/lib/AuthContext';
+import { useAppAuth } from '@/lib/AppAuthContext';
 import { GraduationCap, Clock, CheckCircle, XCircle, ChevronRight, BookOpen } from 'lucide-react';
 import ExamView from '../components/ExamView';
 
@@ -14,7 +14,8 @@ const categoryColor = {
 };
 
 export default function Academy() {
-  const { currentUser } = useAuth();
+  const { currentUser } = useAppAuth();
+  const userKey = currentUser?.username || currentUser?.id || '';
   const [exams, setExams] = useState([]);
   const [submissions, setSubmissions] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -24,7 +25,7 @@ export default function Academy() {
   useEffect(() => {
     Promise.all([
       base44.entities.Exam.filter({ is_active: true }, 'title', 50),
-      base44.entities.ExamSubmission.filter({ official_email: currentUser?.email }, '-created_date', 50),
+      base44.entities.ExamSubmission.filter({ official_email: userKey }, '-created_date', 50),
     ]).then(([e, s]) => {
       setExams(e);
       setSubmissions(s);
@@ -38,7 +39,7 @@ export default function Academy() {
   const resultColor = { 'Apto': 'text-green-400', 'Inapto': 'text-red-400', 'Pendente Correção': 'text-yellow-400' };
 
   if (activeExam) {
-    return <ExamView exam={activeExam} onBack={() => { setActiveExam(null); setLoading(true); base44.entities.ExamSubmission.filter({ official_email: currentUser?.email }, '-created_date', 50).then(s => { setSubmissions(s); setLoading(false); }); }} userEmail={currentUser?.email} />;
+    return <ExamView exam={activeExam} onBack={() => { setActiveExam(null); setLoading(true); base44.entities.ExamSubmission.filter({ official_email: userKey }, '-created_date', 50).then(s => { setSubmissions(s); setLoading(false); }); }} userEmail={currentUser?.email} />;
   }
 
   return (

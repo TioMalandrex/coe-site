@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
-import { useAuth } from '@/lib/AuthContext';
+import { useAppAuth } from '@/lib/AppAuthContext';
 import { Shield, Bell, Calendar, AlertTriangle, Clock } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -21,7 +21,7 @@ const eventTypeColor = {
 };
 
 export default function Dashboard() {
-  const { currentUser } = useAuth();
+  const { currentUser } = useAppAuth();
   const [alerts, setAlerts] = useState([]);
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -47,7 +47,7 @@ export default function Dashboard() {
           <div>
             <p className="text-primary font-rajdhani text-sm tracking-widest uppercase capitalize">{today}</p>
             <h1 className="font-rajdhani font-bold text-3xl text-foreground tracking-wide mt-1">
-              Bom dia, <span className="text-primary">{currentUser?.full_name?.split(' ')[0] || 'Oficial'}</span>
+              Bom dia, <span className="text-primary">{currentUser?.display_name?.split(' ')[0] || currentUser?.username || 'Oficial'}</span>
             </h1>
             <p className="text-muted-foreground font-inter text-sm mt-1">Painel de controlo operacional</p>
           </div>
