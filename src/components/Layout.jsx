@@ -64,7 +64,7 @@ export default function Layout() {
           />
         </div>
         <div className="font-oswald font-bold text-xl text-foreground tracking-[0.2em] uppercase">COE</div>
-        <div className="text-xs text-muted-foreground font-inter tracking-widest mt-0.5">Comandos e Operações Especiais</div>
+        <div className="text-xs text-muted-foreground font-inter tracking-widest mt-0.5">Força de Elite • FiveM</div>
         <div className="mt-3 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
       </div>
 

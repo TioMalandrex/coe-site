@@ -39,7 +39,7 @@ export default function Home() {
             Comandos e Operações Especiais
           </h2>
           <h3 className="font-oswald text-base text-primary tracking-[0.15em] uppercase mb-6">
-            A Força de Elite da Polícia Militar Paulista
+            Comandos e Operações Especiais
           </h3>
 
           <div className="h-0.5 w-16 bg-primary mb-6" />
@@ -102,7 +102,7 @@ export default function Home() {
                 "Os Comandos e Operações Especiais existem para atuar onde outros não chegam — com precisão, disciplina e preparo absoluto."
               </p>
               <p className="font-inter text-muted-foreground text-sm leading-relaxed mb-4">
-                Criado em 1970, o COE é a unidade de operações especiais da Polícia Militar do Estado de São Paulo. Seleto, sigiloso e altamente treinado — atua nas missões de maior complexidade e risco do estado.
+                Fundado em 1970, o COE é uma das forças de operações especiais mais preparadas do país. Seleto, sigiloso e altamente treinado — atua nas missões de maior complexidade, onde a precisão e a iniciativa fazem a diferença.
               </p>
               <ul className="space-y-2 mb-6">
                 {['Doutrina e Procedimentos Operacionais', 'Táticas de Combate em Ambiente Urbano', 'Gestão de Crises e Reféns'].map(item => (
@@ -175,7 +175,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/70 to-transparent flex items-center px-8">
           <div className="max-w-lg">
             <p className="font-oswald font-bold text-2xl md:text-3xl text-foreground leading-tight mb-4">
-              "No COE-PMESP, acreditamos que <span className="text-primary">excelência</span> é o padrão mínimo aceitável."
+              "No COE, acreditamos que <span className="text-primary">excelência</span> é o padrão mínimo aceitável."
             </p>
             <p className="text-muted-foreground font-inter text-sm mb-6 leading-relaxed">
               Nosso objetivo é proporcionar um treinamento completo e realista para os operadores do servidor FiveM.
