@@ -1,0 +1,56 @@
+{
+  "name": "CalendarEvent",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descri\u00e7\u00e3o"
+    },
+    "event_type": {
+      "type": "string",
+      "title": "Tipo",
+      "enum": [
+        "Reuni\u00e3o",
+        "Curso",
+        "Exame Pr\u00e1tico",
+        "Opera\u00e7\u00e3o",
+        "Treinamento"
+      ],
+      "default": "Reuni\u00e3o"
+    },
+    "event_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Data"
+    },
+    "event_time": {
+      "type": "string",
+      "title": "Hor\u00e1rio"
+    },
+    "location": {
+      "type": "string",
+      "title": "Local"
+    },
+    "target_level": {
+      "type": "string",
+      "title": "Destinat\u00e1rio",
+      "enum": [
+        "Todos",
+        "Recruta",
+        "Operador",
+        "Instrutor",
+        "Comando"
+      ],
+      "default": "Todos"
+    }
+  },
+  "required": [
+    "title",
+    "event_type",
+    "event_date"
+  ]
+}

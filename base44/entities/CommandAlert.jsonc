@@ -1,0 +1,47 @@
+{
+  "name": "CommandAlert",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "T\u00edtulo"
+    },
+    "message": {
+      "type": "string",
+      "title": "Mensagem"
+    },
+    "priority": {
+      "type": "string",
+      "title": "Prioridade",
+      "enum": [
+        "Baixa",
+        "M\u00e9dia",
+        "Alta",
+        "Urgente"
+      ],
+      "default": "M\u00e9dia"
+    },
+    "target_level": {
+      "type": "string",
+      "title": "Destinat\u00e1rio",
+      "enum": [
+        "Todos",
+        "Recruta",
+        "Operador",
+        "Instrutor",
+        "Comando"
+      ],
+      "default": "Todos"
+    },
+    "is_active": {
+      "type": "boolean",
+      "title": "Ativo",
+      "default": true
+    }
+  },
+  "required": [
+    "title",
+    "message",
+    "priority"
+  ]
+}

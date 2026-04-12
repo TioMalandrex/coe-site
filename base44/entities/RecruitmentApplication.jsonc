@@ -1,0 +1,52 @@
+{
+  "name": "RecruitmentApplication",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Nome"
+    },
+    "age": {
+      "type": "number",
+      "title": "Idade"
+    },
+    "discord_link": {
+      "type": "string",
+      "title": "Link do Discord"
+    },
+    "city_time": {
+      "type": "string",
+      "title": "Tempo de Cidade"
+    },
+    "motivation": {
+      "type": "string",
+      "title": "Motiva\u00e7\u00e3o"
+    },
+    "availability": {
+      "type": "string",
+      "title": "Disponibilidade"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "Pendente",
+        "Em An\u00e1lise",
+        "Aprovado",
+        "Reprovado"
+      ],
+      "default": "Pendente"
+    },
+    "reviewer_notes": {
+      "type": "string",
+      "title": "Notas do Revisor"
+    }
+  },
+  "required": [
+    "name",
+    "age",
+    "discord_link",
+    "motivation",
+    "availability"
+  ]
+}

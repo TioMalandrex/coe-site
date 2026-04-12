@@ -1,0 +1,49 @@
+{
+  "name": "ExamQuestion",
+  "type": "object",
+  "properties": {
+    "exam_id": {
+      "type": "string",
+      "title": "ID do Exame"
+    },
+    "question_text": {
+      "type": "string",
+      "title": "Texto da Quest\u00e3o"
+    },
+    "question_type": {
+      "type": "string",
+      "title": "Tipo",
+      "enum": [
+        "M\u00faltipla Escolha",
+        "Dissertativa"
+      ],
+      "default": "M\u00faltipla Escolha"
+    },
+    "options": {
+      "type": "array",
+      "title": "Op\u00e7\u00f5es (para m\u00faltipla escolha)",
+      "items": {
+        "type": "string"
+      }
+    },
+    "correct_answer": {
+      "type": "string",
+      "title": "Resposta Correta"
+    },
+    "points": {
+      "type": "number",
+      "title": "Pontos",
+      "default": 10
+    },
+    "order": {
+      "type": "number",
+      "title": "Ordem"
+    }
+  },
+  "required": [
+    "exam_id",
+    "question_text",
+    "question_type",
+    "points"
+  ]
+}
