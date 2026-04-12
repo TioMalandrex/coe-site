@@ -55,11 +55,15 @@ export default function Layout() {
     <div className="flex flex-col h-full">
       {/* Logo */}
       <div className="p-6 border-b border-sidebar-border text-center">
-        <div className="w-16 h-16 mx-auto mb-3 rounded-full border-2 border-primary/60 flex items-center justify-center bg-primary/10">
-          <Shield size={32} className="text-primary" />
+        <div className="w-16 h-16 mx-auto mb-3 flex items-center justify-center">
+          <img
+            src="https://media.base44.com/images/public/69dbd188e17493e050fa8fcb/fa1cb70b5_generated_image.png"
+            alt="COE Insignia"
+            className="w-full h-full object-contain drop-shadow-lg"
+          />
         </div>
         <div className="font-oswald font-bold text-xl text-foreground tracking-[0.2em] uppercase">COE</div>
-        <div className="text-xs text-muted-foreground font-inter tracking-widest mt-0.5">PMESP • FiveM</div>
+        <div className="text-xs text-muted-foreground font-inter tracking-widest mt-0.5">Comandos e Operações Especiais</div>
         <div className="mt-3 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
       </div>
 
@@ -155,8 +159,8 @@ export default function Layout() {
             <Menu size={20} />
           </button>
           <div className="flex items-center gap-2">
-            <Shield size={16} className="text-primary" />
-            <span className="font-oswald font-bold tracking-widest text-sm uppercase">COE-PMESP</span>
+            <img src="https://media.base44.com/images/public/69dbd188e17493e050fa8fcb/fa1cb70b5_generated_image.png" alt="COE" className="w-6 h-6 object-contain" />
+            <span className="font-oswald font-bold tracking-widest text-sm uppercase">COE</span>
           </div>
           <div className="w-8" />
         </header>
